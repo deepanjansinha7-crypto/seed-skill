@@ -1,1 +1,33 @@
 
+name: Seed Agent
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  seed-check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get Seed repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Check Seed configuration
+        run: |
+          python --version
+          echo "Checking Seed files..."
+
+          test -f seed-config.md
+          test -f memory/PROJECT_MEMORY.md
+
+          echo "Seed configuration found."
+          echo "Repository is ready for the next stage."
+          
